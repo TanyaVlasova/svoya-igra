@@ -1,0 +1,31 @@
+.wrapper {
+  background-color: #f4efe7;
+  width: fit-content;
+  padding: 2vw 1vw;
+  border-radius: 0.5vw;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-width: 9vw;
+}
+
+.emoji {
+  font-size: 4vw;
+  line-height: 1;
+}
+
+.input {
+  margin-top: 1.5vw;
+  font-family: var(--font-main);
+  font-size: 1vw;
+  background-color: #f4efe7;
+  width: 9vw;
+}
+
+.button {
+  margin-top: 1vw;
+  font-family: var(--font-main);
+  font-size: 0.9vw;
+  height: 1.8vw;
+}

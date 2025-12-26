@@ -1,0 +1,47 @@
+.wrapper {
+  background-color: #f4efe7;
+  width: fit-content;
+  padding: 1vw;
+  border-radius: 0.5vw;
+  height: fit-content;
+  min-width: 8vw;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  padding: 1vw 0;
+}
+
+.emoji {
+  font-size: 4vw;
+  line-height: 1;
+}
+
+.close {
+  width: 1.2vw;
+  height: 1.2vw;
+  background-color: #00000015;
+  border-radius: 0.2vw;
+  cursor: pointer;
+  position: absolute;
+  top: 0;
+  right: 0;
+  transition: background-color 200ms;
+}
+
+.name {
+  margin-top: 1.8vw;
+  font-size: 1.4vw;
+  color: #000;
+  line-height: 1;
+}
+
+@media (hover: hover) {
+  .close:hover {
+    background-color: #00000024;
+  }
+}
