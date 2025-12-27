@@ -8,7 +8,7 @@ import type { Player } from "@/types/Player";
 
 interface PlayerCardProps extends HTMLAttributes<HTMLDivElement> {
   player: Player;
-  onRemovePlayer?: (id: number) => void;
+  onRemovePlayer?: (id: string) => void;
 }
 
 const PlayerCard: FC<PlayerCardProps> = (props) => {

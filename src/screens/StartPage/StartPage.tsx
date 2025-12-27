@@ -1,60 +1,63 @@
-"use client";
+'use client';
 
-import { useRouter } from "next/navigation";
-import Image from "next/image";
+import { useEffect, useState } from 'react';
+import { useRouter } from 'next/navigation';
+import { Button } from 'antd';
+import Image from 'next/image';
 
-import { usePlayers } from "@/context/players-context";
-import PlayerCard from "@/components/PlayerCard";
-import AddPlayerCard from "@/components/AddPlayerCard";
-import styles from "./StartPage.module.css";
+import { usePlayers } from '@/context/players-context';
+import { games } from './games';
+import PlayerCard from './elems/PlayerCard';
+import AddPlayerCard from './elems/AddPlayerCard';
+import GameCard from './elems/GameCard';
+import styles from './StartPage.module.css';
 
-import type { FC } from "react";
-import { Button } from "antd";
+import type { FC } from 'react';
+import type { Game } from '@/types/Game';
 
 const StartPage: FC = () => {
   const router = useRouter();
-  const { players, addPlayer, removePlayer } = usePlayers();
+  const { players, selectGame, addPlayer, removePlayer, resetPlayersScore } = usePlayers();
+  const [currentGame, setCurrentGame] = useState<Game>(games[0]);
 
   const handleClickNext = () => {
-    router.push("/game");
+    if (!currentGame) return;
+    resetPlayersScore();
+    router.push('/game');
   };
 
-  const handleAddPlayer = (name: string) => {
-    addPlayer(name);
-  };
-
-  const handleRemovePlayer = (id: number) => {
-    removePlayer(id);
-  };
+  useEffect(() => {
+    if (currentGame) {
+      selectGame(currentGame);
+    }
+  }, [currentGame, selectGame]);
 
   return (
     <div className={styles.page}>
-      <Image
-        className={styles.background}
-        src="/background.jpg"
-        width={1920}
-        height={1080}
-        alt=""
-      />
+      <Image className={styles.background} src="/background.jpg" width={1920} height={1080} alt="" />
       <div className={styles.container}>
         <h1 className={styles.title}>Игроки</h1>
+
         <div className={styles.players}>
           {players.map((player) => (
-            <PlayerCard
-              key={player.id}
-              player={player}
-              onRemovePlayer={handleRemovePlayer}
-            />
+            <PlayerCard key={player.id} player={player} onRemovePlayer={removePlayer} />
           ))}
-          <AddPlayerCard onAddPlayer={handleAddPlayer} />
+          <AddPlayerCard onAddPlayer={addPlayer} />
         </div>
+
+        <div className={styles.games}>
+          {games.map((game) => (
+            <GameCard key={game.name} game={game} selected={game.name === currentGame?.name} onClick={setCurrentGame} />
+          ))}
+        </div>
+
         <Button
           className={styles.button}
           size="large"
-          disabled={players.length < 1}
+          disabled={players.length < 1 && !currentGame}
           onClick={handleClickNext}
         >
-          Продолжить
+          Начать
         </Button>
       </div>
     </div>

@@ -1,0 +1,97 @@
+.title {
+  font-size: 1.5vw;
+}
+
+.title.hidden {
+  visibility: hidden;
+}
+
+.players {
+  display: flex;
+  flex-direction: column;
+  gap: 1vw;
+  margin-top: 1.5vw;
+}
+
+.playerContainer {
+  display: flex;
+  gap: 0.5vw;
+}
+
+.player {
+  display: flex;
+  gap: 3vw;
+  font-size: 1.5vw;
+  width: fit-content;
+  min-width: 13vw;
+  align-items: center;
+  justify-content: space-between;
+  background-color: rgba(255, 255, 255, 0.132);
+  border-radius: 0.5vw;
+  padding: 1vw 1.5vw;
+  transition: background-color 200ms;
+}
+
+.currentPlayer {
+  background-color: rgba(255, 255, 255, 0.314);
+}
+
+.winningPlayer::after {
+  content: ' 🔥';
+}
+
+.losingPlayer::after {
+  content: ' 🥲';
+}
+
+.buttonsWrapper {
+  position: relative;
+
+  &.hidden {
+    visibility: hidden;
+  }
+}
+
+.button {
+  width: 5vw;
+  height: 5vw;
+  padding: 1vw;
+  box-sizing: border-box;
+  background-color: rgba(255, 255, 255, 0.132);
+  border-radius: 0.5vw;
+  font-size: 2.2vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 200ms;
+}
+
+.answerButtons {
+  display: flex;
+  gap: 0.5vw;
+  position: relative;
+
+  &.hidden {
+    visibility: hidden;
+  }
+}
+
+.buzzInButton {
+  position: absolute;
+
+  &.hidden {
+    visibility: hidden;
+  }
+}
+
+@media (hover: hover) {
+  .button:not(.disabled):hover {
+    background-color: rgba(255, 255, 255, 0.314);
+    cursor: pointer;
+  }
+}
+
+.button.disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}

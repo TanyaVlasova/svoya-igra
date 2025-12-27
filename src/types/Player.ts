@@ -1,5 +1,6 @@
 export type Player = {
-  id: number;
+  id: string;
   name: string;
   score: number;
+  canAnswerCurrentQuestion?: boolean;
 };

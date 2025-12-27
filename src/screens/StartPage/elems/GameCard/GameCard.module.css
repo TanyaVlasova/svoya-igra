@@ -1,0 +1,22 @@
+.card {
+  cursor: pointer;
+  font-size: 1vw;
+  padding: 0.3vw 2vw;
+  border-radius: 0.5vw;
+  border: 0.1vw solid #fff;
+  transition: background-color 200ms, border-color 200ms, color 200ms;
+}
+
+.selected {
+  background-color: #ffffff;
+  border-color: #fff;
+  color: #000;
+}
+
+@media (hover: hover) {
+  .card:not(.selected):hover {
+    background-color: #fff;
+    border-color: #fff;
+    color: #000;
+  }
+}

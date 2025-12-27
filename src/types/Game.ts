@@ -11,3 +11,8 @@ export type GameCategory = {
   title: string;
   questions: GameQuestion[];
 };
+
+export type Game = {
+  name: string;
+  categories: GameCategory[];
+};

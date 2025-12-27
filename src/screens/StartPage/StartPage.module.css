@@ -34,7 +34,13 @@
 }
 
 .players {
-  margin-top: 15vh;
+  margin-top: 5vw;
+  display: flex;
+  gap: 1vw;
+}
+
+.games {
+  margin-top: 5vw;
   display: flex;
   gap: 1vw;
 }

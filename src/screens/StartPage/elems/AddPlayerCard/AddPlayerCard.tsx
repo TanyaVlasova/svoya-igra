@@ -22,6 +22,12 @@ const AddPlayerCard: FC<AddPlayerCardProps> = (props) => {
     setName("");
   };
 
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
+    if (event.key === "Enter") {
+      handleAddPlayer();
+    }
+  };
+
   return (
     <div {...restProps} className={cn(styles.wrapper, className)}>
       <span className={styles.emoji}>🙂</span>
@@ -31,6 +37,7 @@ const AddPlayerCard: FC<AddPlayerCardProps> = (props) => {
         size="large"
         value={name}
         onChange={handleChangeName}
+        onKeyDown={handleKeyDown}
       />
       <Button
         className={styles.button}
