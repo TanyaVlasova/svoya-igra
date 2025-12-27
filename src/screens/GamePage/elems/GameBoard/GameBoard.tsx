@@ -28,7 +28,7 @@ const GameBoard: FC<HTMLAttributes<HTMLDivElement>> = (props) => {
           )}
         </div>
       ) : (
-        gameBoard.map((category) => (
+        gameBoard?.categories.map((category) => (
           <div key={category.id} className={styles.row}>
             <div className={styles.sell}>{category.title}</div>
 

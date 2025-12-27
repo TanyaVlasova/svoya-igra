@@ -5,12 +5,13 @@ import { createContext, FC, HTMLAttributes, PropsWithChildren, useCallback, useC
 
 import { revealCorrectAnswer } from '@/queries/revealCorrectAnswer';
 import { getRandomObject } from '@/utils/getRandomObject';
+import { usePlayers } from './players-context';
 
 import type { Game, GameCategory, GameQuestion } from '@/types/Game';
 import type { Player } from '@/types/Player';
 
 interface GameContextValue {
-  gameBoard: GameCategory[];
+  gameBoard: Game | undefined;
   currentPlayer: Player | undefined;
   buzzedPlayer: Player | undefined;
   selectedQuestion: GameQuestion | undefined;
@@ -18,6 +19,8 @@ interface GameContextValue {
   isCorrectAnswerVisible: boolean;
   remainingQuestions: number;
 
+  selectGame: (game: Game) => void;
+  resetGame: () => void;
   selectQuestion: (category: GameCategory, question: GameQuestion) => void;
   buzzIn: (player: Player) => void;
   scoreCorrect: () => void;
@@ -27,17 +30,10 @@ interface GameContextValue {
 
 const GameContext = createContext<GameContextValue | null>(null);
 
-interface GameProviderProps extends HTMLAttributes<HTMLDivElement>, PropsWithChildren {
-  game: Game;
-  players: Player[];
-  updateScore: (id: string, score: number) => void;
-  disablePlayerAnswer: (id: string) => void;
-  resetPlayersAnswers: () => void;
-}
-
-export const GameProvider: FC<GameProviderProps> = (props) => {
-  const { children, game, players, updateScore, disablePlayerAnswer, resetPlayersAnswers } = props;
-  const [gameBoard, setGameBoard] = useState<GameCategory[]>(game.categories);
+export const GameProvider: FC<HTMLAttributes<HTMLDivElement> & PropsWithChildren> = (props) => {
+  const { players, updateScore, disablePlayerAnswer, resetPlayersAnswers } = usePlayers();
+  const { children } = props;
+  const [gameBoard, setGameBoard] = useState<Game | undefined>();
   const [currentPlayer, setCurrentPlayer] = useState<Player | undefined>(getRandomObject(players));
   const [buzzedPlayer, setBuzzedPlayer] = useState<Player | undefined>();
   const [selectedQuestion, setSelectedQuestion] = useState<GameQuestion | undefined>();
@@ -45,8 +41,16 @@ export const GameProvider: FC<GameProviderProps> = (props) => {
   const [isCorrectAnswerVisible, setIsCorrectAnswerVisible] = useState(false);
 
   const remainingQuestions = useMemo(() => {
-    return gameBoard.reduce((acc, cat) => acc + cat.questions.filter((q) => !q.completed).length, 0);
+    return gameBoard?.categories.reduce((acc, cat) => acc + cat.questions.filter((q) => !q.completed).length, 0) || 0;
   }, [gameBoard]);
+
+  const selectGame = (game: Game) => {
+    setGameBoard(game);
+  };
+
+  const resetGame = () => {
+    setGameBoard(undefined);
+  };
 
   const selectQuestion = useCallback((category: GameCategory, question: GameQuestion) => {
     setSelectedCategory(category);
@@ -77,18 +81,23 @@ export const GameProvider: FC<GameProviderProps> = (props) => {
   const nextQuestion = useCallback(() => {
     if (!selectedQuestion || !selectedCategory) return;
 
-    setGameBoard((prev) =>
-      prev.map((category) =>
-        category.id === selectedCategory.id
-          ? {
-              ...category,
-              questions: category.questions.map((question) =>
-                question.id === selectedQuestion.id ? { ...question, completed: true } : question
-              ),
-            }
-          : category
-      )
-    );
+    setGameBoard((prev) => {
+      if (!prev) return;
+
+      return {
+        ...prev,
+        categories: prev.categories.map((category) =>
+          category.id === selectedCategory.id
+            ? {
+                ...category,
+                questions: category.questions.map((question) =>
+                  question.id === selectedQuestion.id ? { ...question, completed: true } : question
+                ),
+              }
+            : category
+        ),
+      };
+    });
 
     const randomPlayer = getRandomObject(players); // Если все ответили неправильно
     setCurrentPlayer(buzzedPlayer || randomPlayer);
@@ -100,7 +109,7 @@ export const GameProvider: FC<GameProviderProps> = (props) => {
   }, [buzzedPlayer, players, resetPlayersAnswers, selectedCategory, selectedQuestion]);
 
   useEffect(() => {
-    const fail = players.every((player) => !player.canAnswerCurrentQuestion);
+    const fail = players.length && players.every((player) => !player.canAnswerCurrentQuestion);
     if (fail) {
       setIsCorrectAnswerVisible(true);
     }
@@ -116,6 +125,8 @@ export const GameProvider: FC<GameProviderProps> = (props) => {
         selectedCategory,
         isCorrectAnswerVisible,
         remainingQuestions,
+        selectGame,
+        resetGame,
         selectQuestion,
         buzzIn,
         scoreCorrect,

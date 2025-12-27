@@ -3,20 +3,26 @@
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 
-import { GameProvider, useGame } from '@/context/game-context';
-import { usePlayers } from '@/context/players-context';
+import { useGame } from '@/context/game-context';
 import GameBoard from './elems/GameBoard';
 import PlayerBoard from './elems/PlayerBoard';
 import styles from './GamePage.module.css';
 
 import type { FC } from 'react';
 
-const Game: FC = () => {
+const GamePage: FC = () => {
+  const { gameBoard } = useGame();
   const { remainingQuestions } = useGame();
   const router = useRouter();
 
+  if (!gameBoard) {
+    router.push('/start');
+    return;
+  }
+
   if (remainingQuestions < 1) {
     router.push('/result');
+    return;
   }
 
   return (
@@ -28,28 +34,6 @@ const Game: FC = () => {
         <PlayerBoard className={styles.playerBoard} />
       </div>
     </div>
-  );
-};
-
-const GamePage: FC = () => {
-  const { game, players, updateScore, disablePlayerAnswer, resetPlayersAnswers } = usePlayers();
-  const router = useRouter();
-
-  if (!game) {
-    router.push('/start');
-    return;
-  }
-
-  return (
-    <GameProvider
-      game={game}
-      players={players}
-      updateScore={updateScore}
-      disablePlayerAnswer={disablePlayerAnswer}
-      resetPlayersAnswers={resetPlayersAnswers}
-    >
-      <Game />
-    </GameProvider>
   );
 };
 

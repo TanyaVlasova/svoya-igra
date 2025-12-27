@@ -1,16 +1,18 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
+import { Button } from 'antd';
 import Image from 'next/image';
 
+import { usePlayers } from '@/context/players-context';
+import { useGame } from '@/context/game-context';
 import styles from './ResultPage.module.css';
 
 import type { FC } from 'react';
-import { usePlayers } from '@/context/players-context';
-import { Button } from 'antd';
 
 const ResultPage: FC = () => {
-  const { players } = usePlayers();
+  const { players, resetPlayersScore } = usePlayers();
+  const { resetGame } = useGame();
   const router = useRouter();
   const maxScore = Math.max(...players.map((player) => player.score));
   const bestPlayers = players.filter((player) => player.score === maxScore);
@@ -22,6 +24,8 @@ const ResultPage: FC = () => {
   }
 
   const handleClick = () => {
+    resetPlayersScore();
+    resetGame();
     router.push('/start');
   };
 

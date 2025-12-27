@@ -6,6 +6,7 @@ import { Button } from 'antd';
 import Image from 'next/image';
 
 import { usePlayers } from '@/context/players-context';
+import { useGame } from '@/context/game-context';
 import { games } from './games';
 import PlayerCard from './elems/PlayerCard';
 import AddPlayerCard from './elems/AddPlayerCard';
@@ -17,7 +18,8 @@ import type { Game } from '@/types/Game';
 
 const StartPage: FC = () => {
   const router = useRouter();
-  const { players, selectGame, addPlayer, removePlayer, resetPlayersScore } = usePlayers();
+  const { players, addPlayer, removePlayer, resetPlayersScore } = usePlayers();
+  const { selectGame } = useGame();
   const [currentGame, setCurrentGame] = useState<Game>(games[0]);
 
   const handleClickNext = () => {
@@ -31,8 +33,6 @@ const StartPage: FC = () => {
       selectGame(currentGame);
     }
   }, [currentGame, selectGame]);
-
-  console.log(players);
 
   return (
     <div className={styles.page}>

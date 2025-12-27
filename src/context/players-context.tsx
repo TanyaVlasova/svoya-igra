@@ -4,12 +4,9 @@ import { createContext, useContext, useState, PropsWithChildren } from 'react';
 import { v4 as uuidv4 } from 'uuid';
 
 import type { Player } from '@/types/Player';
-import type { Game } from '@/types/Game';
 
 type PlayersContextValue = {
-  game: Game | undefined;
   players: Player[];
-  selectGame: (game: Game) => void;
   addPlayer: (name: string) => void;
   removePlayer: (id: string) => void;
   updateScore: (id: string, score: number) => void;
@@ -22,11 +19,6 @@ export const PlayersContext = createContext<PlayersContextValue | null>(null);
 
 export function PlayersProvider({ children }: PropsWithChildren) {
   const [players, setPlayers] = useState<Player[]>([]);
-  const [game, setGame] = useState<Game | undefined>();
-
-  const selectGame = (game: Game) => {
-    setGame(game);
-  };
 
   const addPlayer = (name: string) => {
     const newPlayer: Player = {
@@ -76,9 +68,7 @@ export function PlayersProvider({ children }: PropsWithChildren) {
   return (
     <PlayersContext.Provider
       value={{
-        game,
         players,
-        selectGame,
         addPlayer,
         removePlayer,
         updateScore,
