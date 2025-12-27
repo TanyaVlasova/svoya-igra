@@ -15,7 +15,7 @@ const Game: FC = () => {
   const { remainingQuestions } = useGame();
   const router = useRouter();
 
-  if (remainingQuestions < 100) {
+  if (remainingQuestions < 1) {
     router.push('/result');
   }
 

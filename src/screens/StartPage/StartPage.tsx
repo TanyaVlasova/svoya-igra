@@ -32,6 +32,8 @@ const StartPage: FC = () => {
     }
   }, [currentGame, selectGame]);
 
+  console.log(players);
+
   return (
     <div className={styles.page}>
       <Image className={styles.background} src="/background.jpg" width={1920} height={1080} alt="" />
@@ -54,7 +56,7 @@ const StartPage: FC = () => {
         <Button
           className={styles.button}
           size="large"
-          disabled={players.length < 1 && !currentGame}
+          disabled={players.length < 1 || !currentGame}
           onClick={handleClickNext}
         >
           Начать
