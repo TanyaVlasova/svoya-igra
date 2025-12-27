@@ -9,13 +9,14 @@ import PlayerBoard from './elems/PlayerBoard';
 import styles from './GamePage.module.css';
 
 import type { FC } from 'react';
+import { usePlayers } from '@/context/players-context';
 
 const GamePage: FC = () => {
-  const { gameBoard } = useGame();
-  const { remainingQuestions } = useGame();
+  const { gameBoard, remainingQuestions } = useGame();
+  const { players } = usePlayers();
   const router = useRouter();
 
-  if (!gameBoard) {
+  if (!gameBoard || !players.length) {
     router.push('/start');
     return;
   }
