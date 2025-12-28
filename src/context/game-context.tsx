@@ -111,6 +111,7 @@ export const GameProvider: FC<HTMLAttributes<HTMLDivElement> & PropsWithChildren
   useEffect(() => {
     const fail = players.length && players.every((player) => !player.canAnswerCurrentQuestion);
     if (fail) {
+      console.log(1);
       setIsCorrectAnswerVisible(true);
     }
   }, [players]);

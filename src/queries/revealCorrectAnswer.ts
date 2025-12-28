@@ -9,9 +9,9 @@ export async function revealCorrectAnswer(category: GameCategory, question: Game
 
   console.log(text.replace('<b>', '').replace('</b>', ''));
 
-  await fetch(URI_API, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json;charset=utf-8' },
-    body: JSON.stringify({ chat_id: CHAT_ID, parse_mode: 'html', text }),
-  });
+  // await fetch(URI_API, {
+  //   method: 'POST',
+  //   headers: { 'Content-Type': 'application/json;charset=utf-8' },
+  //   body: JSON.stringify({ chat_id: CHAT_ID, parse_mode: 'html', text }),
+  // });
 }
