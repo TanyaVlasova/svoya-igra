@@ -45,7 +45,8 @@ const PlayerBoard: FC<HTMLAttributes<HTMLDivElement>> = (props) => {
 
                 <div
                   className={cn(styles.buttonsWrapper, {
-                    [styles.hidden]: !selectedQuestion || isCorrectAnswerVisible,
+                    [styles.hidden]:
+                      !selectedQuestion || isCorrectAnswerVisible || selectedQuestion.type === 'modifier',
                   })}
                 >
                   <div

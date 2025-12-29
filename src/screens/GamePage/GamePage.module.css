@@ -23,8 +23,8 @@
   display: grid;
   padding: 10vh 5vw 15vh;
   grid-template-columns: auto 1fr;
-  grid-template-rows: auto 1fr;
-  grid-template-areas: 'title gameBoard' 'playerBoard gameBoard';
+  grid-template-rows: auto 1fr auto;
+  grid-template-areas: 'title gameBoard' 'playerBoard gameBoard' 'scoreManager gameBoard';
   gap: 2vw 2vw;
 }
 
@@ -48,4 +48,8 @@
 
 .gameBoard {
   grid-area: gameBoard;
+}
+
+.scoreManager {
+  grid-area: scoreManager;
 }

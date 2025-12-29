@@ -1,0 +1,14 @@
+.container {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  font-size: 2vw;
+}
+
+.answer {
+  background-color: #75a84b7d;
+  padding-inline: 1.5vw;
+  border-radius: 0.5vw;
+}

@@ -3,13 +3,14 @@
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 
+import { usePlayers } from '@/context/players-context';
 import { useGame } from '@/context/game-context';
 import GameBoard from './elems/GameBoard';
 import PlayerBoard from './elems/PlayerBoard';
+import ScoreManager from './elems/ScoreManager';
 import styles from './GamePage.module.css';
 
 import type { FC } from 'react';
-import { usePlayers } from '@/context/players-context';
 
 const GamePage: FC = () => {
   const { gameBoard, remainingQuestions } = useGame();
@@ -33,6 +34,7 @@ const GamePage: FC = () => {
         <h1 className={styles.title}>Своя игра</h1>
         <GameBoard className={styles.gameBoard} />
         <PlayerBoard className={styles.playerBoard} />
+        <ScoreManager className={styles.scoreManager} />
       </div>
     </div>
   );

@@ -1,22 +1,37 @@
 export type BaseQuestion = {
   id: number;
-  question: string;
   value: number;
-  answer: string;
   completed?: boolean;
 };
 
-export type TextQuestion = BaseQuestion & {
+export type TextQuestionType = BaseQuestion & {
   type: 'text';
+  question: string;
+  answer: string;
 };
 
-export type ImageQuestion = BaseQuestion & {
+export type ImageQuestionType = BaseQuestion & {
   type: 'image';
+  question: string;
+  answer: string;
   questionImage: string;
-  answerImage: string;
+  answerImage?: string;
 };
 
-export type GameQuestion = TextQuestion | ImageQuestion;
+export type MusicQuestionType = BaseQuestion & {
+  type: 'music';
+  question: string;
+  answer: string;
+  music: string;
+  image: string;
+};
+
+export type ModifierType = BaseQuestion & {
+  type: 'modifier';
+  text: string;
+};
+
+export type GameQuestion = TextQuestionType | ImageQuestionType | MusicQuestionType | ModifierType;
 
 export type GameCategory = {
   id: number;

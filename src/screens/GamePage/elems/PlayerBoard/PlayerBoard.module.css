@@ -16,6 +16,7 @@
 .playerContainer {
   display: flex;
   gap: 0.5vw;
+  height: 5vw;
 }
 
 .player {

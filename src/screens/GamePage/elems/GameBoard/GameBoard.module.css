@@ -1,11 +1,13 @@
 .gameBoard {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-rows: repeat(5, 1fr);
   gap: 0.5vw;
+  position: relative;
 }
 
 .row {
   display: grid;
+  height: 100%;
   grid-template-columns: 25vw repeat(5, 1fr);
   font-size: 1.8vw;
   gap: 0.5vw;
@@ -17,13 +19,13 @@
   border-radius: 0.5vw;
   transition: background-color 200ms;
   box-sizing: border-box;
+  display: flex;
+  align-items: center;
 }
 
 .valueSell {
   text-align: center;
   cursor: pointer;
-  display: flex;
-  align-items: center;
   justify-content: center;
 
   &.completed {
@@ -43,35 +45,26 @@
   height: 100%;
   background-color: rgba(255, 255, 255, 0.132);
   border-radius: 0.5vw;
-  padding: 3vw 1.5vw;
+  padding: 2vw;
   box-sizing: border-box;
-  font-size: 2vw;
   text-align: center;
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  height: 100%;
+  grid-template-rows: 15% 1fr 10%;
   align-items: center;
-  justify-content: center;
-  position: relative;
+  gap: 2vw;
+  grid-row: 1 / -1;
+  min-width: 0;
 }
 
 .title {
   font-size: 2.5vw;
-  position: absolute;
-  top: 3vw;
-  left: 50%;
-  transform: translateX(-50%);
 }
 
-.answer {
-  background-color: #75a84b7d;
-  padding-inline: 1.5vw;
-  border-radius: 0.5vw;
-}
-
-.image {
-  height: 65%;
-  width: 65%;
-  object-fit: contain;
+.content {
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
 }
 
 .nextButton {
@@ -79,10 +72,18 @@
   height: 1.8vw;
   font-size: 0.9vw;
   font-family: var(--font-main);
-  margin: 0 auto;
-  width: 100%;
-  position: absolute;
-  bottom: 3vw;
-  left: 50%;
-  transform: translateX(-50%);
+}
+
+.skipButton {
+  background-color: transparent !important;
+  color: #fff !important;
+  border: 1px solid #fff !important;
+  opacity: 0.5;
+}
+
+@media (hover: hover) {
+  .skipButton:hover {
+    border: 1px solid #fff !important;
+    opacity: 1;
+  }
 }

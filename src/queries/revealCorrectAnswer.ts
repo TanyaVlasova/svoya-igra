@@ -5,9 +5,27 @@ const CHAT_ID = '-1002215680433';
 const URI_API = `https://api.telegram.org/bot${TOKEN}/sendMessage`;
 
 export async function revealCorrectAnswer(category: GameCategory, question: GameQuestion) {
-  const text = `<b>Своя игра 🤩</b>\n\nКатегория: ${category.title} за ${question.value}\nВопрос: ${question.question}\nОтвет: ${question.answer}`;
+  // const text = `<b>Своя игра 🤩</b>\n\nКатегория: ${category.title} за ${question.value}\nВопрос: ${question.question}\nОтвет: ${question.answer}`;
 
-  console.log(text.replace('<b>', '').replace('</b>', ''));
+  let text: string;
+  switch (question.type) {
+    case 'text':
+      text = `<b>Своя игра 🤩</b>\n\nКатегория: ${category.title} за ${question.value}\nВопрос: ${question.question}\nОтвет: ${question.answer}`;
+      break;
+    case 'image':
+      text = `<b>Своя игра 🤩</b>\n\nКатегория: ${category.title} за ${question.value}\nВопрос-картинка: ${question.question}\nОтвет: ${question.answer}`;
+      break;
+    case 'music':
+      text = `<b>Своя игра 🤩</b>\n\nКатегория: ${category.title} за ${question.value}\nМузыкальный вопрос: ${question.question}\nОтвет: ${question.answer}`;
+      break;
+    case 'modifier':
+      text = `<b>Своя игра 🤩</b>\n\nКатегория: ${category.title} за ${question.value}\nМодификатор: ${question.text}`;
+      break;
+  }
+
+  const cleanText = text.replace(/<[^>]*>/g, '');
+
+  console.log(cleanText);
 
   // await fetch(URI_API, {
   //   method: 'POST',

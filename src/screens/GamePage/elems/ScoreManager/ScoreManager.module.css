@@ -1,0 +1,59 @@
+.button {
+  background-color: transparent !important;
+  color: #fff !important;
+  border: 1px solid #fff !important;
+  opacity: 0.5;
+}
+
+@media (hover: hover) {
+  .button:hover {
+    border: 1px solid #fff !important;
+    opacity: 1;
+  }
+}
+
+.content {
+  margin: 2vw 1.5vw 3vw;
+  font-family: var(--font-main);
+}
+
+.title {
+  font-size: 2.8vw;
+  margin-bottom: 1.5vw;
+}
+
+.text {
+  font-size: 1.2vw;
+  margin-bottom: 2.5vw;
+}
+
+.players {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5vw;
+  font-size: 1.4vw;
+}
+
+.player {
+  display: grid;
+  gap: 0.5vw;
+  width: 100%;
+  align-items: baseline;
+  grid-template-columns: 1fr 1fr 1fr auto auto;
+}
+
+.score {
+  justify-self: flex-end;
+}
+
+.input {
+  height: 2.5vw;
+  font-size: 1.2vw;
+  width: 6vw;
+}
+
+.applyButton {
+  height: 2.5vw;
+  font-size: 1.2vw;
+  width: 4vw;
+}
